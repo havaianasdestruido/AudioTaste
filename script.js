@@ -471,7 +471,7 @@ async function fetchScrobblesInRangeRaw(from, to) {
     "&scrobbled_at=gte." + encodeURIComponent(from + "T00:00:00") +
     "&scrobbled_at=lte." + encodeURIComponent(to + "T23:59:59");
   const STEP = 1000;
-  let all = [];
+  const all = [];
   let offset = 0;
 
   while (true) {
@@ -490,7 +490,7 @@ async function fetchScrobblesInRangeRaw(from, to) {
     }
     const part = await res.json();
     if (!Array.isArray(part)) throw new Error("Unexpected response from server.");
-    all = all.concat(part);
+    for (const row of part) all.push(row);
     // A partial page means we reached the end; no reliance on Content-Range.
     if (part.length < STEP) break;
     offset += STEP;
